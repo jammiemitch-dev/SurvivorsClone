@@ -37,7 +37,7 @@ public class PlayerMovement : MonoBehaviour
         //------Test Bullet Logic--------
         if(Input.GetKeyDown(KeyCode.Space))
         {
-            Vector3 SpawnPos = transform.position + SavedDir * 2;
+            Vector3 SpawnPos = transform.position + SavedDir;
 
             Instantiate(Bullet, SpawnPos, Quaternion.identity);
             
