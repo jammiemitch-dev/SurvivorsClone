@@ -17,6 +17,7 @@ MonoBehaviour:
   SizeY: 0.5
   Damage: 1
   CoolDownTime: 1
+  Lifetime: 3
   BulletAmount: 1
-  IsTracking: 0
+  IsTracking: 1
   Sprite: {fileID: 0}
