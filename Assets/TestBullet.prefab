@@ -11,11 +11,10 @@ GameObject:
   - component: {fileID: 5490093798556287346}
   - component: {fileID: 3706278716468175478}
   - component: {fileID: 6092723233994012210}
-  - component: {fileID: 7285516835109305009}
   - component: {fileID: 2916602719114650467}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: TestBullet
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -110,33 +109,6 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 560618b3bf480684f858042fa2495fd0, type: 2}
   rb2d: {fileID: 0}
   player: {fileID: 0}
---- !u!50 &7285516835109305009
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2605373020703690832}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!61 &2916602719114650467
 BoxCollider2D:
   m_ObjectHideFlags: 0

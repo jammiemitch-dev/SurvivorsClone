@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 566497035494925230}
   - component: {fileID: 7915458892107807461}
   - component: {fileID: 5306666787508005402}
+  - component: {fileID: 3663305162216682018}
+  - component: {fileID: 9124708505302532117}
   m_Layer: 0
   m_Name: TestEnemy
   m_TagString: Enemy
@@ -153,10 +155,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d21de62b2caf1647a61da67d4dfabe1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBehaviour
-  Health: 0
   Speed: 1
   PlayerTransform: {fileID: 0}
-  agent: {fileID: 0}
 --- !u!195 &5306666787508005402
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -179,3 +179,44 @@ NavMeshAgent:
   m_BaseOffset: 0.5
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &3663305162216682018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4599930675287534441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 691c34411e1b5ff419d2a344027430ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityBehaviour
+  KnockBackForce: 5
+  Health: 3
+--- !u!50 &9124708505302532117
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4599930675287534441}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 5
+  m_AngularDamping: 0.1
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4

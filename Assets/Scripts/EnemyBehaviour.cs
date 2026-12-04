@@ -4,10 +4,12 @@ public class EnemyBehaviour : MonoBehaviour
 {
     public float Speed;
     public Transform PlayerTransform;
-    public NavMeshAgent agent;
+    private NavMeshAgent agent;
+    private EntityBehaviour entityBehaviour;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        entityBehaviour = GetComponent<EntityBehaviour>();
         agent = GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
         agent.updateUpAxis = false;
@@ -18,5 +20,16 @@ public class EnemyBehaviour : MonoBehaviour
     {
         agent.speed = Speed;
         agent.SetDestination(PlayerTransform.position);
+    }
+
+   
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.tag == "Bullet")
+        {
+            entityBehaviour.KnockBack(collision.gameObject);
+            entityBehaviour.DealDamage(1);
+            Destroy(collision.gameObject); // hopefully a temp way of destroying bullets
+        }
     }
 }

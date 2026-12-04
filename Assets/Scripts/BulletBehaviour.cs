@@ -4,16 +4,12 @@ public class BulletBehaviour : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public BulletData data;
-    public Rigidbody2D rb2d;
     public GameObject player;
     private Vector3 MoveDir;
 
     private void Start()
     {
         player = GameObject.Find("Player");
-
-        rb2d = GetComponent<Rigidbody2D>();
-        
         MoveDir = CalculateDirection();
         SetSize();
     }
@@ -82,5 +78,10 @@ public class BulletBehaviour : MonoBehaviour
 
         return ClosestEnemy.transform;
 
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Destroy(gameObject);
     }
 }
