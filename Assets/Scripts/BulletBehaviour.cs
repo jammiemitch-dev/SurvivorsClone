@@ -1,23 +1,31 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 public class BulletBehaviour : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public BulletData data;
     public GameObject player;
     private Vector3 MoveDir;
-
     private void Start()
     {
         player = GameObject.Find("Player");
         MoveDir = CalculateDirection();
         SetSize();
+        StartCoroutine(BulletLifeTimeCounter(data.Lifetime));
+        
     }
 
     // Update is called once per frame
     void Update()
     {
         transform.position = transform.position + MoveDir * data.Speed * Time.deltaTime;
+    }
+
+    public IEnumerator BulletLifeTimeCounter(float LifeTime)
+    {
+        yield return new WaitForSeconds(LifeTime);
+        Destroy(gameObject);
     }
 
 
@@ -80,8 +88,4 @@ public class BulletBehaviour : MonoBehaviour
 
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        Destroy(gameObject);
-    }
 }

@@ -6,9 +6,11 @@ public class EnemyBehaviour : MonoBehaviour
     public Transform PlayerTransform;
     private NavMeshAgent agent;
     private EntityBehaviour entityBehaviour;
+    private GameObject player;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        player = GameObject.Find("Player");
         entityBehaviour = GetComponent<EntityBehaviour>();
         agent = GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
@@ -19,7 +21,7 @@ public class EnemyBehaviour : MonoBehaviour
     void Update()
     {
         agent.speed = Speed;
-        agent.SetDestination(PlayerTransform.position);
+        agent.SetDestination(player.transform.position);
     }
 
    

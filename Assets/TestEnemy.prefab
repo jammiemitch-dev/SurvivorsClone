@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBehaviour
   Speed: 1
-  PlayerTransform: {fileID: 0}
+  PlayerTransform: {fileID: 6873407189347167925, guid: e9974cbef892cb342b696e59206df09f, type: 3}
 --- !u!195 &5306666787508005402
 NavMeshAgent:
   m_ObjectHideFlags: 0
