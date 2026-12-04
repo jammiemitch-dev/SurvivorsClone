@@ -37,7 +37,7 @@ public class BulletBehaviour : MonoBehaviour
             }
             else
             {
-                return player.GetComponent<PlayerMovement>().SavedDir.normalized;
+                return player.GetComponent<PlayerMovement>().SavedDir;
             }
         }
 

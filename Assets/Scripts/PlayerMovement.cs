@@ -22,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
         Vector3 MoveDir = new Vector2(HorizontalInput, VerticalInput);
 
         //saves the last player input for bullets to later use
-        if (HorizontalInput !=0 || VerticalInput != 0)
+        if (HorizontalInput != 0 || VerticalInput != 0)
         {
 
             SavedDir = MoveDir.normalized;
