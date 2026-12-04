@@ -44,6 +44,11 @@ public class BulletBehaviour : MonoBehaviour
         else
         {
             Transform EnemyTransform = FindNearestEnemy();
+            //edge case if theres no enemys on screen || hopefully should never run as bullets should only fire if theres enemys left
+            if(EnemyTransform == null)
+            {
+                return player.GetComponent<PlayerMovement>().SavedDir;
+            }
             Vector2 EnemyDir = EnemyTransform.position - player.transform.position;
             return EnemyDir.normalized;
         }

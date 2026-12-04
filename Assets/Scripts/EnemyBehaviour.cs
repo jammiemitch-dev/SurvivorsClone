@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.AI;
 public class EnemyBehaviour : MonoBehaviour
 {
-    public int Health;
     public float Speed;
     public Transform PlayerTransform;
     public NavMeshAgent agent;

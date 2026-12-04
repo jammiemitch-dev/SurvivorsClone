@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerMovement : MonoBehaviour
 {
     public float Speed;
-    Rigidbody2D rb2d;
+    private Rigidbody2D rb2d;
     public Vector3 SavedDir;
     public GameObject Bullet;
     private EntityBehaviour entityBehaviour;
@@ -52,6 +52,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if(collision.gameObject.tag == "Enemy")
         {
+            entityBehaviour.DealDamage(1);
             entityBehaviour.KnockBack(collision.gameObject);
         }
     }
