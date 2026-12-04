@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using System.Collections.Generic;
 public class BulletBehaviour : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -41,13 +41,41 @@ public class BulletBehaviour : MonoBehaviour
             }
         }
 
-
-
-        return new Vector2(0,0);
+        else
+        {
+            Transform EnemyTransform = FindNearestEnemy();
+            Vector2 EnemyDir = EnemyTransform.position - player.transform.position;
+            return EnemyDir.normalized;
+        }
     }
 
     public void SetSize()
     {
         transform.localScale = new Vector2(data.SizeX, data.SizeY);
+    }
+
+
+    //Loops through every enemy in scene and picks closest
+    public Transform FindNearestEnemy()
+    {
+        //ONCE ENEMYMANAGER SCRIPT MADE MOVE THIS LINE THERE VVVVVV
+        GameObject[] List = GameObject.FindGameObjectsWithTag("Enemy");
+
+        if(List == null)
+        {
+            return null;
+        }
+        GameObject ClosestEnemy = List[0];
+
+        foreach(GameObject gm in List)
+        {
+            if(Vector3.Distance(player.transform.position,gm.transform.position) < Vector3.Distance(player.transform.position,ClosestEnemy.transform.position))
+            {
+                ClosestEnemy = gm;
+            }
+        }
+
+        return ClosestEnemy.transform;
+
     }
 }

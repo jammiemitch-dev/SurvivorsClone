@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 23cb36e962077f74ebdd13b787201e56, type: 3}
-  m_Name: BulletData
+  m_Name: TestBulletData
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  Speed: 0
-  SizeX: 0
-  SizeY: 0
-  Damage: 0
-  CoolDownTime: 0
-  BulletAmount: 0
+  Speed: 5
+  SizeX: 0.5
+  SizeY: 0.5
+  Damage: 1
+  CoolDownTime: 1
+  BulletAmount: 1
   IsTracking: 0
+  Sprite: {fileID: 0}
