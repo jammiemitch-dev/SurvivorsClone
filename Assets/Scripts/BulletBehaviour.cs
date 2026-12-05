@@ -70,7 +70,7 @@ public class BulletBehaviour : MonoBehaviour
         //ONCE ENEMYMANAGER SCRIPT MADE MOVE THIS LINE THERE VVVVVV
         GameObject[] List = GameObject.FindGameObjectsWithTag("Enemy");
 
-        if(List == null)
+        if (List.Length == 0)
         {
             return null;
         }
