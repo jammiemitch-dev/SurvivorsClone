@@ -33,4 +33,5 @@ public class StatManager : MonoBehaviour
         //rest of the level up stuff can go here----
 
     }
+
 }
