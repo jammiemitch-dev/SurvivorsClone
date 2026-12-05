@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 1968675356316784797}
   - component: {fileID: 3091776537421794146}
   - component: {fileID: 3976629278333559306}
+  - component: {fileID: 833989430377536463}
+  - component: {fileID: -2809337091806756815}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -86,7 +88,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -183,6 +185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   Speed: 3
   SavedDir: {x: 0, y: 0, z: 0}
+  BulletSpawnPos: {x: 0, y: 0, z: 0}
   Bullet: {fileID: 2605373020703690832, guid: f067b13f7cad0e34ca36b2eff8b5aff3, type: 3}
 --- !u!114 &3976629278333559306
 MonoBehaviour:
@@ -198,3 +201,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EntityBehaviour
   KnockBackForce: 9
   Health: 3
+--- !u!114 &833989430377536463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8163047914062252829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f21dd27e746f449a73260ae943495a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBulletScript
+  statManager: {fileID: 0}
+--- !u!114 &-2809337091806756815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8163047914062252829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2734b3fbb16cb4040ab47c015a48d08f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatManager
+  Experience: 0
+  NeededExpereince: 0
+  Level: 0
+  playerMove: {fileID: 0}
+  EquippedBullets:
+  - {fileID: 2605373020703690832, guid: f067b13f7cad0e34ca36b2eff8b5aff3, type: 3}

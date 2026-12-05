@@ -13,7 +13,7 @@ public class StatManager : MonoBehaviour
     void Start()
     {
         playerMove = GetComponent<PlayerMovement>();
-        entityBehaviour.GetComponent<EntityBehaviour>();
+        entityBehaviour = GetComponent<EntityBehaviour>();
     }
 
     // Update is called once per frame
@@ -21,16 +21,7 @@ public class StatManager : MonoBehaviour
     {
         
     }
-    //public IEnumerator SpawnBullet(GameObject bullet)
-    //{
-    //    BulletData data = bullet.GetComponent<BulletBehaviour>().data;
 
-    //    yield return new WaitForSeconds(data.CoolDownTime);
-
-    //    Instantiate(bullet, playerMove.BulletSpawnPos, Quaternion.identity);
-
-
-    //}
 
     void PlayerLevelUp()
     {
