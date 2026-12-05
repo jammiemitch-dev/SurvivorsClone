@@ -5,6 +5,7 @@ public class PlayerMovement : MonoBehaviour
     public float Speed;
     private Rigidbody2D rb2d;
     public Vector3 SavedDir;
+    public Vector3 BulletSpawnPos;
     public GameObject Bullet;
     private EntityBehaviour entityBehaviour;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -36,14 +37,11 @@ public class PlayerMovement : MonoBehaviour
 
 
 
-        //------Test Bullet Logic--------
-        if(Input.GetKeyDown(KeyCode.Space))
-        {
-            Vector3 SpawnPos = transform.position + (SavedDir * 0.2f);
+        
+        BulletSpawnPos = transform.position + (SavedDir * 0.2f);
 
-            Instantiate(Bullet, SpawnPos, Quaternion.identity);
             
-        }
+        
     }
 
 

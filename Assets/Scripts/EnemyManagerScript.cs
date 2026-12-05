@@ -16,7 +16,7 @@ public class EnemyManagerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        foreach(GameObject gm in EnemyList)
+        foreach(var gm in EnemyList)
         {
             if(gm == null)
             {

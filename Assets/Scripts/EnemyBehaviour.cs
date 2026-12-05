@@ -15,13 +15,22 @@ public class EnemyBehaviour : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
         agent.updateUpAxis = false;
+        agent.speed = Speed;
     }
 
     // Update is called once per frame
     void Update()
     {
-        agent.speed = Speed;
-        agent.SetDestination(player.transform.position);
+        if (player != null)
+        {
+            agent.SetDestination(player.transform.position);
+        }
+        else
+        {
+            agent.isStopped = true;
+        }
+
+        
     }
 
    

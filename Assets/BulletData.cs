@@ -13,4 +13,11 @@ public class BulletData : ScriptableObject
     public Sprite Sprite;
 
 
+    //Use to level up BulletData | DataVariable is one of the variables above
+    //Hopefully this works the way i think :?
+    public void LevelUp(float DataVariable,float amount)
+    {
+        DataVariable = DataVariable + amount;
+    }
+
 }
