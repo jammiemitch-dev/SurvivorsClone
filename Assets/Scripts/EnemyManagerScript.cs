@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 public class EnemyManagerScript : MonoBehaviour
 {
-    [SerializeField] int CurrentWave = 1;
+    public int CurrentWave = 1;
     int BaseEnemyCount = 3;
     int EnemyMultipler = 7;
     List<GameObject> EnemyList = new List<GameObject>();
