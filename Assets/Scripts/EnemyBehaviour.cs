@@ -24,6 +24,15 @@ public class EnemyBehaviour : MonoBehaviour
         if (player != null)
         {
             agent.SetDestination(player.transform.position);
+
+            if(transform.position.x - player.transform.position.x < 0)
+            {
+                GetComponentInChildren<SpriteRenderer>().flipX = false;
+            }
+            else
+            {
+                GetComponentInChildren<SpriteRenderer>().flipX = true;
+            }
         }
         else
         {
