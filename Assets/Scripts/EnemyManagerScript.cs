@@ -6,6 +6,8 @@ public class EnemyManagerScript : MonoBehaviour
     int BaseEnemyCount = 3;
     int EnemyMultipler = 7;
     List<GameObject> EnemyList = new List<GameObject>();
+    public List<GameObject> EnemySpawnList = new List<GameObject>(); // instantiate random enemy from list. Add to list dependant on current wave
+    public int EnemySpawnListMax;
     public GameObject TestEnemy;
     
    
@@ -29,6 +31,7 @@ public class EnemyManagerScript : MonoBehaviour
             NewWave();
         }
 
+
         //Either make waves time based or enemy count based...
     }
 
@@ -38,7 +41,10 @@ public class EnemyManagerScript : MonoBehaviour
         for (int i = 0; i < NewEnemyCount;i++)
         {
             Vector2 vector = FindRandomPoint();
-            var e = Instantiate(TestEnemy, vector, Quaternion.identity,transform);
+            // + 1 because Range Max isnt inclusive;
+            int EnemyChoice = Random.Range(0, EnemySpawnListMax + 1);
+
+            var e = Instantiate(EnemySpawnList[EnemyChoice], vector, Quaternion.identity,transform);
             EnemyList.Add(e);
         }
         CurrentWave++;
@@ -46,12 +52,18 @@ public class EnemyManagerScript : MonoBehaviour
 
     private Vector2 FindRandomPoint()
     {
-        float Xpos = Random.Range(-30, 30);
-        float Ypos = Random.Range(-30, 30);
+        float Xpos = Random.Range(-20, 20);
+        float Ypos = Random.Range(-20, 20);
 
 
         Vector2 SpawnPoint = new Vector2(Xpos, Ypos);
 
         return SpawnPoint;
     }
+
+    void UpdateEnemyList()
+    {
+
+    }
+
 }
