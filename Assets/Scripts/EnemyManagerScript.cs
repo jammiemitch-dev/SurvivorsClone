@@ -28,6 +28,8 @@ public class EnemyManagerScript : MonoBehaviour
         {
             NewWave();
         }
+
+        //Either make waves time based or enemy count based...
     }
 
     void NewWave()
@@ -36,7 +38,7 @@ public class EnemyManagerScript : MonoBehaviour
         for (int i = 0; i < NewEnemyCount;i++)
         {
             Vector2 vector = FindRandomPoint();
-            var e = Instantiate(TestEnemy, vector, Quaternion.identity);
+            var e = Instantiate(TestEnemy, vector, Quaternion.identity,transform);
             EnemyList.Add(e);
         }
         CurrentWave++;
