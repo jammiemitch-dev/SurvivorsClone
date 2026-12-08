@@ -29,7 +29,7 @@ public class PlayerMovement : MonoBehaviour
         //saves the last player input for bullets to later use
         if (HorizontalInput != 0 || VerticalInput != 0)
         {
-            Animator.speed = 1f;
+            Animator.speed = 0.2f;
             SavedDir = MoveDir.normalized;
         }
         else
