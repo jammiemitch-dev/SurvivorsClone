@@ -11,7 +11,7 @@ public class BulletBehaviour : MonoBehaviour
     {
         player = GameObject.Find("Player");
         MoveDir = CalculateDirection();
-        SetSize();
+        SetSizeAndSprite();
         StartCoroutine(BulletLifeTimeCounter(data.Lifetime));
         
     }
@@ -20,6 +20,8 @@ public class BulletBehaviour : MonoBehaviour
     void Update()
     {
         transform.position = transform.position + MoveDir * data.Speed * Time.deltaTime;
+        float angle = Vector2.SignedAngle(Vector2.up, MoveDir);
+        transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 
     public IEnumerator BulletLifeTimeCounter(float LifeTime)
@@ -31,13 +33,13 @@ public class BulletBehaviour : MonoBehaviour
 
     public Vector2 CalculateDirection()
     {
-
+        Debug.Log(player.GetComponent<PlayerMovement>().SavedDir);
         if(!data.IsTracking)
         {
             //edge case for if the player has not started moving yet.
             if(player.GetComponent<PlayerMovement>().SavedDir == Vector3.zero)
             {
-                return Vector2.down;
+                return Vector2.right;
             }
             else
             {
@@ -51,16 +53,29 @@ public class BulletBehaviour : MonoBehaviour
             //edge case if theres no enemys on screen || hopefully should never run as bullets should only fire if theres enemys left
             if(EnemyTransform == null)
             {
-                return player.GetComponent<PlayerMovement>().SavedDir;
+                if (player.GetComponent<PlayerMovement>().SavedDir == Vector3.zero)
+                {
+                    return Vector2.right;
+                }
+                else
+                {
+                    return player.GetComponent<PlayerMovement>().SavedDir;
+                }
+                    
             }
             Vector2 EnemyDir = EnemyTransform.position - player.transform.position;
             return EnemyDir.normalized;
         }
     }
 
-    public void SetSize()
+    public void SetSizeAndSprite()
     {
         transform.localScale = new Vector2(data.SizeX, data.SizeY);
+        if(data.Sprite != null)
+        {
+            GetComponent<SpriteRenderer>().sprite = data.Sprite;
+        }
+        
     }
 
 

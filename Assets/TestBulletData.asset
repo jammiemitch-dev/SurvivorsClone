@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: TestBulletData
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
   Speed: 5
-  SizeX: 0.5
-  SizeY: 0.5
+  SizeX: 1
+  SizeY: 1
   Damage: 1
   CoolDownTime: 1
   Lifetime: 3
   BulletAmount: 1
   IsTracking: 1
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 1897128225651253453, guid: d02835810d23d514781e3e0ad83d6c16, type: 3}

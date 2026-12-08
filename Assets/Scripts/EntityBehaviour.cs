@@ -15,7 +15,8 @@ public class EntityBehaviour : MonoBehaviour
     void Start()
     {
         rb2d = GetComponent<Rigidbody2D>();
-        sprRndr = GetComponent<SpriteRenderer>();
+        sprRndr = GetComponentInChildren<SpriteRenderer>();
+        
     }
 
     //knocks back object and flashes red
