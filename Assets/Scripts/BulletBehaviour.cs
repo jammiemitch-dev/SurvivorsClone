@@ -33,7 +33,6 @@ public class BulletBehaviour : MonoBehaviour
 
     public Vector2 CalculateDirection()
     {
-        Debug.Log(player.GetComponent<PlayerMovement>().SavedDir);
         if(!data.IsTracking)
         {
             //edge case for if the player has not started moving yet.
@@ -90,7 +89,7 @@ public class BulletBehaviour : MonoBehaviour
             return null;
         }
         GameObject ClosestEnemy = List[0];
-
+        //i can almost guaranteee theres a much better way of doing this.
         foreach(GameObject gm in List)
         {
             if(Vector3.Distance(player.transform.position,gm.transform.position) < Vector3.Distance(player.transform.position,ClosestEnemy.transform.position))

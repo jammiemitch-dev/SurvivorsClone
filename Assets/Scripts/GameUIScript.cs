@@ -20,6 +20,6 @@ public class GameUIScript : MonoBehaviour
     {
         HealthText.text = ("Health: " + playerEntityScript.Health);
         WaveText.text = ("Wave: " + enemyManagerScript.CurrentWave);
-        ExpText.text = ("EXP: " + statManager.Experience + " / " + statManager.NeededExpereince);
+        ExpText.text = ("Exp: " + statManager.Experience + "/" + statManager.NeededExpereince);
     }
 }

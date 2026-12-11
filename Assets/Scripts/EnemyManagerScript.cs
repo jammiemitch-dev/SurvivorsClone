@@ -2,13 +2,17 @@ using UnityEngine;
 using System.Collections.Generic;
 public class EnemyManagerScript : MonoBehaviour
 {
+    //this scripts throws an error on occasion when modifying EnemyList.
+    //Not 100% sure why but game works for now so maybe ill get back to it maybe not.
+
     public int CurrentWave = 1;
-    int BaseEnemyCount = 3;
-    int EnemyMultipler = 7;
+    int BaseEnemyCount = 5;
+    int EnemyMultipler = 8;
     List<GameObject> EnemyList = new List<GameObject>();
     public List<GameObject> EnemySpawnList = new List<GameObject>(); // instantiate random enemy from list. Add to list dependant on current wave
-    public int EnemySpawnListMax;
-    public GameObject TestEnemy;
+    int EnemySpawnListMax;
+
+    float TimeSinceLastWave = 0;
     
    
     void Start()
@@ -31,12 +35,20 @@ public class EnemyManagerScript : MonoBehaviour
             NewWave();
         }
 
+        TimeSinceLastWave = TimeSinceLastWave + Time.deltaTime;
+
+        if (TimeSinceLastWave > 20)
+        {
+            NewWave();
+        }
+
 
         //Either make waves time based or enemy count based...
     }
 
     void NewWave()
     {
+        TimeSinceLastWave = 0;
         int NewEnemyCount = (BaseEnemyCount + CurrentWave * EnemyMultipler);
         for (int i = 0; i < NewEnemyCount;i++)
         {
@@ -59,11 +71,6 @@ public class EnemyManagerScript : MonoBehaviour
         Vector2 SpawnPoint = new Vector2(Xpos, Ypos);
 
         return SpawnPoint;
-    }
-
-    void UpdateEnemyList()
-    {
-
     }
 
 }
