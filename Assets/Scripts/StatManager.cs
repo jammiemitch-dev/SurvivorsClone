@@ -35,7 +35,10 @@ public class StatManager : MonoBehaviour
         Level++;
 
         //rest of the level up stuff can go here----
+        if(Level % 5 == 0)
+        {
 
+        }
     }
 
 }

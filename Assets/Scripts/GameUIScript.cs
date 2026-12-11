@@ -3,15 +3,28 @@ using UnityEngine.UI;
 
 public class GameUIScript : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] Text HealthText;
-    [SerializeField] Text WaveText;
-    [SerializeField] Text ExpText;
-    public EntityBehaviour playerEntityScript;
+    
+    public GameObject Book;
+    public GameObject player;
+    Text HealthText;
+    Text WaveText;
+    Text ExpText;
+
+    EntityBehaviour playerEntityScript;
+    StatManager statManager;
     public EnemyManagerScript enemyManagerScript;
-    public StatManager statManager;
+    
+
     void Start()
     {
+        player = GameObject.Find("Player");
+
+        HealthText = Book.transform.GetChild(0).GetComponent<Text>();
+        WaveText = Book.transform.GetChild(1).GetComponent<Text>();
+        ExpText = Book.transform.GetChild(2).GetComponent<Text>();
+
+        playerEntityScript = player.GetComponent<EntityBehaviour>();
+        statManager = player.GetComponent<StatManager>();
         
     }
 

@@ -15,7 +15,7 @@ public class ExpOrbScript : MonoBehaviour
         agent.updateUpAxis = false;
         agent.updateRotation = false;
 
-        gameObject.transform.localScale = new Vector3(XPAmount / 45f, XPAmount / 45f, 1);
+        gameObject.transform.localScale = new Vector3(XPAmount / 35f, XPAmount / 35f, 1);
         transform.rotation = Quaternion.Euler(0, 0, 0);
 
     }
