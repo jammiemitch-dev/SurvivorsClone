@@ -7,6 +7,8 @@ public class EnemyBehaviour : MonoBehaviour
     private NavMeshAgent agent;
     private EntityBehaviour entityBehaviour;
     private GameObject player;
+    public GameObject XPORB;
+    public int XPORBAMOUNT;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -51,5 +53,12 @@ public class EnemyBehaviour : MonoBehaviour
             entityBehaviour.DealDamage(1);
             Destroy(collision.gameObject); // hopefully a temp way of destroying bullets
         }
+    }
+
+    private void OnDestroy()
+    {
+        GameObject XPobj = XPORB;
+        XPobj.GetComponent<ExpOrbScript>().XPAmount = XPORBAMOUNT;
+        Instantiate(XPobj,transform.position,Quaternion.identity);
     }
 }

@@ -128,7 +128,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7915458892107807461, guid: 81ca4f0da0844ef49b670149c1d332ef, type: 3}
       propertyPath: Speed
-      value: 2.3
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7915458892107807461, guid: 81ca4f0da0844ef49b670149c1d332ef, type: 3}
+      propertyPath: XPORB
+      value: 
+      objectReference: {fileID: 2544600167020259084, guid: 665e0614295fe88469b24fdcd6c17246, type: 3}
+    - target: {fileID: 7915458892107807461, guid: 81ca4f0da0844ef49b670149c1d332ef, type: 3}
+      propertyPath: XPORBAMOUNT
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7799357451183499338, guid: 81ca4f0da0844ef49b670149c1d332ef, type: 3}

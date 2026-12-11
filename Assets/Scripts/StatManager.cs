@@ -14,12 +14,16 @@ public class StatManager : MonoBehaviour
     {
         playerMove = GetComponent<PlayerMovement>();
         entityBehaviour = GetComponent<EntityBehaviour>();
+        NeededExpereince = 30;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if(Experience >= NeededExpereince)
+        {
+            PlayerLevelUp();
+        }
     }
 
 
@@ -31,7 +35,10 @@ public class StatManager : MonoBehaviour
         Level++;
 
         //rest of the level up stuff can go here----
+        if(Level % 5 == 0)
+        {
 
+        }
     }
 
 }

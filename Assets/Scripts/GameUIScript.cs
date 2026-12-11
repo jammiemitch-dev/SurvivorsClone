@@ -3,15 +3,40 @@ using UnityEngine.UI;
 
 public class GameUIScript : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] Text HealthText;
-    [SerializeField] Text WaveText;
-    [SerializeField] Text ExpText;
-    public EntityBehaviour playerEntityScript;
+    
+    public GameObject Book;
+    public GameObject player;
+    public RectTransform bookRectTransform;
+    Text HealthText;
+    Text WaveText;
+    Text ExpText;
+
+    EntityBehaviour playerEntityScript;
+    StatManager statManager;
     public EnemyManagerScript enemyManagerScript;
-    public StatManager statManager;
+
+    //OPEN / CLOSED
+    public bool IsBookOpen = false;
+    //closed transform;
+    Vector3 closedPos = new Vector3(0, -220, 0);
+    Vector3 openedPos = Vector3.zero;
+
+    Vector3 closedScale = new Vector3(2.9f, 2, 1);
+    Vector3 openedScale = new Vector3(4.5f, 3.1f, 1f);
+
+
     void Start()
     {
+        player = GameObject.Find("Player");
+        bookRectTransform = Book.GetComponent<RectTransform>();
+        HealthText = Book.transform.GetChild(0).GetComponent<Text>();
+        WaveText = Book.transform.GetChild(1).GetComponent<Text>();
+        ExpText = Book.transform.GetChild(2).GetComponent<Text>();
+
+        playerEntityScript = player.GetComponent<EntityBehaviour>();
+        statManager = player.GetComponent<StatManager>();
+
+        
         
     }
 
@@ -20,6 +45,19 @@ public class GameUIScript : MonoBehaviour
     {
         HealthText.text = ("Health: " + playerEntityScript.Health);
         WaveText.text = ("Wave: " + enemyManagerScript.CurrentWave);
-        ExpText.text = ("EXP: " + statManager.Experience + " / " + statManager.NeededExpereince);
+        ExpText.text = ("Exp: " + statManager.Experience + "/" + statManager.NeededExpereince);
+
+        if(IsBookOpen)
+        {
+            bookRectTransform.localPosition = Vector3.Lerp(bookRectTransform.localPosition, openedPos, 2 * Time.deltaTime);
+            bookRectTransform.localScale = Vector3.Lerp(bookRectTransform.localScale, openedScale, 2 * Time.deltaTime);
+        }
+        else
+        {
+            bookRectTransform.localPosition = Vector3.Lerp(bookRectTransform.localPosition, closedPos,5 * Time.deltaTime);
+            bookRectTransform.localScale = Vector3.Lerp(bookRectTransform.localScale, closedScale, 5 * Time.deltaTime);
+
+
+        }
     }
 }
