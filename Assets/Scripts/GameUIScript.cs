@@ -43,20 +43,24 @@ public class GameUIScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        HealthText.text = ("Health: " + playerEntityScript.Health);
-        WaveText.text = ("Wave: " + enemyManagerScript.CurrentWave);
-        ExpText.text = ("Exp: " + statManager.Experience + "/" + statManager.NeededExpereince);
-
+        ///OPEN BOOK FOR UPGRADES OR MENU SCREEN NOT SURE YET
         if(IsBookOpen)
         {
             bookRectTransform.localPosition = Vector3.Lerp(bookRectTransform.localPosition, openedPos, 2 * Time.deltaTime);
             bookRectTransform.localScale = Vector3.Lerp(bookRectTransform.localScale, openedScale, 2 * Time.deltaTime);
+
+            HealthText.text = "";
+            WaveText.text = "";
+            ExpText.text = "";
         }
         else
         {
             bookRectTransform.localPosition = Vector3.Lerp(bookRectTransform.localPosition, closedPos,5 * Time.deltaTime);
             bookRectTransform.localScale = Vector3.Lerp(bookRectTransform.localScale, closedScale, 5 * Time.deltaTime);
 
+            HealthText.text = ("Health: " + playerEntityScript.Health);
+            WaveText.text = ("Wave: " + enemyManagerScript.CurrentWave);
+            ExpText.text = ("Exp: " + statManager.Experience + "/" + statManager.NeededExpereince);
 
         }
     }

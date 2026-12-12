@@ -55,10 +55,10 @@ public class EnemyBehaviour : MonoBehaviour
         }
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
         GameObject XPobj = XPORB;
         XPobj.GetComponent<ExpOrbScript>().XPAmount = XPORBAMOUNT;
-        Instantiate(XPobj,transform.position,Quaternion.identity);
+        Instantiate(XPobj, transform.position, Quaternion.identity);
     }
 }
