@@ -7,6 +7,7 @@ public class GameUIScript : MonoBehaviour
     public GameObject Book;
     public GameObject player;
     public RectTransform bookRectTransform;
+    public Slider EnemySlider;
     Text HealthText;
     Text WaveText;
     Text ExpText;
@@ -35,16 +36,15 @@ public class GameUIScript : MonoBehaviour
 
         playerEntityScript = player.GetComponent<EntityBehaviour>();
         statManager = player.GetComponent<StatManager>();
-
-        
-        
     }
 
     // Update is called once per frame
     void Update()
     {
+        EnemySlider.value = enemyManagerScript.TimeSinceLastWave;
+
         ///OPEN BOOK FOR UPGRADES OR MENU SCREEN NOT SURE YET
-        if(IsBookOpen)
+        if (IsBookOpen)
         {
             bookRectTransform.localPosition = Vector3.Lerp(bookRectTransform.localPosition, openedPos, 2 * Time.deltaTime);
             bookRectTransform.localScale = Vector3.Lerp(bookRectTransform.localScale, openedScale, 2 * Time.deltaTime);
