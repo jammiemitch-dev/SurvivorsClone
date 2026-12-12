@@ -128,7 +128,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7915458892107807461, guid: 81ca4f0da0844ef49b670149c1d332ef, type: 3}
       propertyPath: Speed
-      value: 2.5
+      value: 2.3
       objectReference: {fileID: 0}
     - target: {fileID: 7915458892107807461, guid: 81ca4f0da0844ef49b670149c1d332ef, type: 3}
       propertyPath: XPORB

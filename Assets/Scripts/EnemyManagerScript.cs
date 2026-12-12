@@ -12,7 +12,7 @@ public class EnemyManagerScript : MonoBehaviour
     public List<GameObject> EnemySpawnList = new List<GameObject>(); // instantiate random enemy from list. Add to list dependant on current wave
     int EnemySpawnListMax;
 
-    float TimeSinceLastWave = 0;
+    public float TimeSinceLastWave = 0;
     
    
     void Start()
