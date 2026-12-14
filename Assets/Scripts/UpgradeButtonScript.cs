@@ -20,9 +20,13 @@ public class UpgradeButtonScript : MonoBehaviour
     Text UpgradeTypeText;
     Text UpgradeAmountText;
     Image BulletImage;
+
+    //CHANGE THIS ONCE FOR MULTIPLE BULLETS LATER ON!
+    GameObject bullet;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        bullet = statManager.EquippedBullets[0];
         UpgradeTypeText = gameObject.transform.GetChild(1).GetComponent<Text>();
         UpgradeAmountText = gameObject.transform.GetChild(2).GetComponent<Text>();
         BulletImage = gameObject.transform.GetChild(3).GetComponent<Image>();
@@ -39,7 +43,7 @@ public class UpgradeButtonScript : MonoBehaviour
     public void GenerateUpgrade()
     {
         //make this random after
-        GameObject bullet = statManager.EquippedBullets[0];
+        
         upgrade = (UpgradeTypes)Random.Range(0, 4);
         switch (upgrade)
         {
@@ -75,5 +79,37 @@ public class UpgradeButtonScript : MonoBehaviour
 
         }
         BulletImage.sprite = bullet.GetComponent<BulletBehaviour>().data.Sprite;
+    }
+
+
+    public void OnUpgradeButtonPress()
+    {
+        if(statManager.Points <= 0)
+        {
+            return;
+        }
+        statManager.Points--;
+        BulletData data = statManager.GetBulletData(bullet);
+        // i know that doing the same switch case probably isnt the best way of doing this but i've not got time to think of another solution
+        switch(upgrade)
+        {
+            case UpgradeTypes.Speed:
+                data.Speed = data.Speed + value;
+                break;
+
+            case UpgradeTypes.LifeTime:
+                data.Lifetime = data.Lifetime + value;
+                break;
+
+            case UpgradeTypes.Damage:
+                data.Damage = data.Damage + value;
+                break;
+
+            case UpgradeTypes.Cooldown:
+                data.CoolDownTime = data.CoolDownTime + value; // adding value since it was already set negative earlier
+                break;
+
+        }
+        GenerateUpgrade(); // change upgrade after,
     }
 }
