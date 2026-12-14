@@ -7,6 +7,7 @@ public class GameUIScript : MonoBehaviour
     public GameObject Book;
     public GameObject player;
     public RectTransform bookRectTransform;
+    GameObject UpgradeButtons;
     public Slider EnemySlider;
     Text HealthText;
     Text WaveText;
@@ -33,7 +34,7 @@ public class GameUIScript : MonoBehaviour
         HealthText = Book.transform.GetChild(0).GetComponent<Text>();
         WaveText = Book.transform.GetChild(1).GetComponent<Text>();
         ExpText = Book.transform.GetChild(2).GetComponent<Text>();
-
+        UpgradeButtons = Book.transform.GetChild(3).gameObject;
         playerEntityScript = player.GetComponent<EntityBehaviour>();
         statManager = player.GetComponent<StatManager>();
     }
@@ -46,6 +47,7 @@ public class GameUIScript : MonoBehaviour
         {
             IsBookOpen = !IsBookOpen;
         }
+        UpgradeButtons.SetActive(IsBookOpen);
         ///OPEN BOOK FOR UPGRADES OR MENU SCREEN NOT SURE YET
         if (IsBookOpen)
         {

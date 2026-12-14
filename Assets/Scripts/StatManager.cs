@@ -6,6 +6,7 @@ public class StatManager : MonoBehaviour
     public int Experience;
     public int NeededExpereince;
     public int Level;
+    public int Points;
     public PlayerMovement playerMove;
     private EntityBehaviour entityBehaviour;
     public List<GameObject> EquippedBullets;
@@ -51,6 +52,7 @@ public class StatManager : MonoBehaviour
         NeededExpereince = Experience * 2;
         Experience = 0;
         Level++;
+        Points++;
 
         //rest of the level up stuff can go here----
         if(Level % 5 == 0)
