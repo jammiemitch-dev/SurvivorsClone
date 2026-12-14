@@ -6,7 +6,6 @@ public class PlayerBulletScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public StatManager statManager;
-    Coroutine[] BulletCoroutines;
     private int BulletTracker = 0;
     void Start()
     {
@@ -30,14 +29,15 @@ public class PlayerBulletScript : MonoBehaviour
 
     public IEnumerator SpawnBullet(GameObject bullet)
     {
-        BulletData data = bullet.GetComponent<BulletBehaviour>().data;
+        BulletData data = GetComponent<StatManager>().GetBulletData(bullet);
 
 
         while(true)
         {
             yield return new WaitForSeconds(data.CoolDownTime);
 
-            Instantiate(bullet, GetComponent<PlayerMovement>().BulletSpawnPos, Quaternion.identity);
+            var newbullet = Instantiate(bullet, GetComponent<PlayerMovement>().BulletSpawnPos, Quaternion.identity);
+            newbullet.GetComponent<BulletBehaviour>().InitializeData(data);
         }
         
     }

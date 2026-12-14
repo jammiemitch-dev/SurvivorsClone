@@ -7,6 +7,7 @@ public class GameUIScript : MonoBehaviour
     public GameObject Book;
     public GameObject player;
     public RectTransform bookRectTransform;
+    GameObject UpgradeButtons;
     public Slider EnemySlider;
     Text HealthText;
     Text WaveText;
@@ -33,7 +34,7 @@ public class GameUIScript : MonoBehaviour
         HealthText = Book.transform.GetChild(0).GetComponent<Text>();
         WaveText = Book.transform.GetChild(1).GetComponent<Text>();
         ExpText = Book.transform.GetChild(2).GetComponent<Text>();
-
+        UpgradeButtons = Book.transform.GetChild(3).gameObject;
         playerEntityScript = player.GetComponent<EntityBehaviour>();
         statManager = player.GetComponent<StatManager>();
     }
@@ -42,16 +43,24 @@ public class GameUIScript : MonoBehaviour
     void Update()
     {
         EnemySlider.value = enemyManagerScript.TimeSinceLastWave;
-
+        if(Input.GetKeyDown(KeyCode.I))
+        {
+            IsBookOpen = !IsBookOpen;
+        }
+        UpgradeButtons.SetActive(IsBookOpen);
         ///OPEN BOOK FOR UPGRADES OR MENU SCREEN NOT SURE YET
         if (IsBookOpen)
         {
             bookRectTransform.localPosition = Vector3.Lerp(bookRectTransform.localPosition, openedPos, 2 * Time.deltaTime);
             bookRectTransform.localScale = Vector3.Lerp(bookRectTransform.localScale, openedScale, 2 * Time.deltaTime);
 
-            HealthText.text = "";
+            HealthText.text = "Points: " + statManager.Points.ToString();
             WaveText.text = "";
             ExpText.text = "";
+            if(Vector3.Distance(bookRectTransform.localPosition,openedPos) < 2)
+            {
+                Time.timeScale = 0.01f;
+            }
         }
         else
         {
@@ -61,6 +70,7 @@ public class GameUIScript : MonoBehaviour
             HealthText.text = ("Health: " + playerEntityScript.Health);
             WaveText.text = ("Wave: " + enemyManagerScript.CurrentWave);
             ExpText.text = ("Exp: " + statManager.Experience + "/" + statManager.NeededExpereince);
+            Time.timeScale = 1;
 
         }
     }

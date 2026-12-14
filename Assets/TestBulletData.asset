@@ -15,6 +15,7 @@ MonoBehaviour:
   Speed: 5
   SizeX: 1
   SizeY: 1
+  Range: 0
   Damage: 1
   CoolDownTime: 1
   Lifetime: 3
