@@ -33,7 +33,7 @@ public class StatManager : MonoBehaviour
         {
             PlayerLevelUp();
         }
-
+        //THIS IS JUST FOR TESTING 
         if(Input.GetKeyDown(KeyCode.J))
         {
             RuntimeBulletData[EquippedBullets[0]].CoolDownTime = 0.2f;

@@ -42,7 +42,10 @@ public class GameUIScript : MonoBehaviour
     void Update()
     {
         EnemySlider.value = enemyManagerScript.TimeSinceLastWave;
-
+        if(Input.GetKeyDown(KeyCode.I))
+        {
+            IsBookOpen = !IsBookOpen;
+        }
         ///OPEN BOOK FOR UPGRADES OR MENU SCREEN NOT SURE YET
         if (IsBookOpen)
         {
@@ -52,6 +55,10 @@ public class GameUIScript : MonoBehaviour
             HealthText.text = "";
             WaveText.text = "";
             ExpText.text = "";
+            if(Vector3.Distance(bookRectTransform.localPosition,openedPos) < 2)
+            {
+                Time.timeScale = 0.01f;
+            }
         }
         else
         {
@@ -61,6 +68,7 @@ public class GameUIScript : MonoBehaviour
             HealthText.text = ("Health: " + playerEntityScript.Health);
             WaveText.text = ("Wave: " + enemyManagerScript.CurrentWave);
             ExpText.text = ("Exp: " + statManager.Experience + "/" + statManager.NeededExpereince);
+            Time.timeScale = 1;
 
         }
     }
