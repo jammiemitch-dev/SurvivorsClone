@@ -54,7 +54,7 @@ public class GameUIScript : MonoBehaviour
             bookRectTransform.localPosition = Vector3.Lerp(bookRectTransform.localPosition, openedPos, 2 * Time.deltaTime);
             bookRectTransform.localScale = Vector3.Lerp(bookRectTransform.localScale, openedScale, 2 * Time.deltaTime);
 
-            HealthText.text = "";
+            HealthText.text = "Points: " + statManager.Points.ToString();
             WaveText.text = "";
             ExpText.text = "";
             if(Vector3.Distance(bookRectTransform.localPosition,openedPos) < 2)

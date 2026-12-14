@@ -57,11 +57,11 @@ public class UpgradeButtonScript : MonoBehaviour
                 break;
 
             case UpgradeTypes.Damage:
-                value = 1;
+                value = Random.Range(1,3);
                 break;
 
             case UpgradeTypes.LifeTime:
-                value = 1;
+                value = Random.Range(0.3f,1);
                 break;
         }
 
