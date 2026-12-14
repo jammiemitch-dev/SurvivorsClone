@@ -5,11 +5,24 @@ public class BulletBehaviour : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public BulletData data;
+    public BulletData OGDATA;
     public GameObject player;
     private Vector3 MoveDir;
-    private void Start()
+
+
+    private void Awake()
     {
         player = GameObject.Find("Player");
+    }
+
+    public void InitializeData(BulletData runtimeData)
+    {
+        data = runtimeData;
+    }
+
+    private void Start()
+    {
+        
         MoveDir = CalculateDirection();
         SetSizeAndSprite();
         StartCoroutine(BulletLifeTimeCounter(data.Lifetime));

@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletBehaviour
   data: {fileID: 11400000, guid: 560618b3bf480684f858042fa2495fd0, type: 2}
-  rb2d: {fileID: 0}
+  OGDATA: {fileID: 11400000, guid: 560618b3bf480684f858042fa2495fd0, type: 2}
   player: {fileID: 0}
 --- !u!61 &2916602719114650467
 BoxCollider2D:

@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23cb36e962077f74ebdd13b787201e56, type: 3}
   m_Name: TestBulletData
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  Speed: 5
+  Speed: 4
   SizeX: 1
   SizeY: 1
+  Range: 0
   Damage: 1
   CoolDownTime: 1
   Lifetime: 3
