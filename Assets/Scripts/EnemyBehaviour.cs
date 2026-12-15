@@ -44,16 +44,6 @@ public class EnemyBehaviour : MonoBehaviour
         
     }
 
-   
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.tag == "Bullet")
-        {
-            entityBehaviour.KnockBack(collision.gameObject);
-            entityBehaviour.DealDamage(1);
-            Destroy(collision.gameObject); // hopefully a temp way of destroying bullets
-        }
-    }
 
     private void OnDisable()
     {

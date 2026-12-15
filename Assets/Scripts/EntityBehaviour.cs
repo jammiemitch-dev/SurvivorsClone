@@ -11,7 +11,7 @@ public class EntityBehaviour : MonoBehaviour
     private Rigidbody2D rb2d;
     private SpriteRenderer sprRndr;
     [SerializeField] private float KnockBackForce = 5f;
-    public int Health = 3;
+    public float Health = 3;
     void Start()
     {
         rb2d = GetComponent<Rigidbody2D>();
@@ -36,7 +36,7 @@ public class EntityBehaviour : MonoBehaviour
         sprRndr.color = Color.white;
     }
 
-    public void DealDamage(int amount)
+    public void DealDamage(float amount)
     {
         Health = Health - amount;
         if(Health <= 0)

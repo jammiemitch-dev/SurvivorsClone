@@ -115,4 +115,15 @@ public class BulletBehaviour : MonoBehaviour
 
     }
 
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.gameObject.GetComponent<EntityBehaviour>() != null)
+        {
+            collision.gameObject.GetComponent<EntityBehaviour>().DealDamage(data.Damage);
+            collision.gameObject.GetComponent<EntityBehaviour>().KnockBack(gameObject);
+            Destroy(gameObject);
+        }
+    }
+
 }
