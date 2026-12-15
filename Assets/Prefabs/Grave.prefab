@@ -47,8 +47,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 691c34411e1b5ff419d2a344027430ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityBehaviour
+  DamagedSprite: {fileID: 7570570679475302894, guid: 167ac3fd7dcfb704aaec5746685fb9ec, type: 3}
   KnockBackForce: 0
   Health: 8
+  flashcolor: {r: 0.6603774, g: 0.6603774, b: 0.6603774, a: 1}
 --- !u!61 &4761138252228433797
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -103,7 +105,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4624595259881468304}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0

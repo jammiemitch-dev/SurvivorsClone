@@ -10,8 +10,10 @@ public class EntityBehaviour : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private Rigidbody2D rb2d;
     private SpriteRenderer sprRndr;
+    public Sprite DamagedSprite;
     [SerializeField] private float KnockBackForce = 5f;
     public float Health = 3;
+    public Color flashcolor;
     void Start()
     {
         rb2d = GetComponent<Rigidbody2D>();
@@ -19,12 +21,19 @@ public class EntityBehaviour : MonoBehaviour
         
     }
 
+    public void Update()
+    {
+        if(Health <= 2 && DamagedSprite != null)
+        {
+            UpdateDamagedSprite();
+        }
+    }
     //knocks back object and flashes red
     public void KnockBack(GameObject other)
     {
         Vector3 KnockbackVector = transform.position - other.transform.position;
         KnockbackVector = KnockbackVector.normalized;
-        StartCoroutine(FlashColor(Color.red,0.3f));
+        StartCoroutine(FlashColor(flashcolor,0.3f));
         rb2d.AddForce(KnockbackVector * KnockBackForce,ForceMode2D.Impulse);
     }
 
@@ -43,5 +52,10 @@ public class EntityBehaviour : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    public void UpdateDamagedSprite()
+    {
+        sprRndr.sprite = DamagedSprite;
     }
 }

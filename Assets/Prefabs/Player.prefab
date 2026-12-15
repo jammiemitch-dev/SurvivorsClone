@@ -140,8 +140,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 691c34411e1b5ff419d2a344027430ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityBehaviour
+  DamagedSprite: {fileID: 0}
   KnockBackForce: 9
   Health: 3
+  flashcolor: {r: 0.9784366, g: 0.35735348, b: 0.35735348, a: 0.7137255}
 --- !u!114 &833989430377536463
 MonoBehaviour:
   m_ObjectHideFlags: 0

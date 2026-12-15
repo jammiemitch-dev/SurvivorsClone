@@ -157,6 +157,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBehaviour
   Speed: 2
   PlayerTransform: {fileID: 6873407189347167925, guid: e9974cbef892cb342b696e59206df09f, type: 3}
+  XPORB: {fileID: 0}
+  XPORBAMOUNT: 0
 --- !u!195 &5306666787508005402
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -193,6 +195,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EntityBehaviour
   KnockBackForce: 5
   Health: 3
+  flashcolor: {r: 0.81671154, g: 0.21463436, b: 0.21463436, a: 1}
 --- !u!50 &9124708505302532117
 Rigidbody2D:
   serializedVersion: 5
