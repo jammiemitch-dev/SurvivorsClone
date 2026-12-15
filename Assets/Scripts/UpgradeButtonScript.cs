@@ -42,7 +42,9 @@ public class UpgradeButtonScript : MonoBehaviour
 
     public void GenerateUpgrade()
     {
-        //make this random after
+        //random BulletChoice;
+        int bulletchoice = Random.Range(0, statManager.EquippedBullets.Count);
+        bullet = statManager.EquippedBullets[bulletchoice];
         
         upgrade = (UpgradeTypes)Random.Range(0, 4);
         switch (upgrade)
