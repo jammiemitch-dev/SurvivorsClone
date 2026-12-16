@@ -23,6 +23,18 @@ public class EnemyBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //If the enemy doesnt spawn on the NavMesh, respawn on navmesh.
+        //This still throws a warning but im pretty sure its just for the first frame when the enemy isnt on the nav
+        if(!agent.isOnNavMesh)
+        {
+            NavMeshHit hit;
+            NavMesh.SamplePosition(transform.position, out hit, 100f, NavMesh.AllAreas);
+            agent.Warp(hit.position);
+        }
+
+
+
+
         if (player != null)
         {
             agent.SetDestination(player.transform.position);
