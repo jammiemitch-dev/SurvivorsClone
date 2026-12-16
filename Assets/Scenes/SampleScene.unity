@@ -210,6 +210,30 @@ PrefabInstance:
       propertyPath: Points
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2809337091806756815, guid: e9974cbef892cb342b696e59206df09f, type: 3}
+      propertyPath: ALLBULLETS.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -2809337091806756815, guid: e9974cbef892cb342b696e59206df09f, type: 3}
+      propertyPath: 'ALLBULLETS.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8825835303073217957, guid: 334791a41bfd5924a98aa0a454f1f550, type: 3}
+    - target: {fileID: -2809337091806756815, guid: e9974cbef892cb342b696e59206df09f, type: 3}
+      propertyPath: 'ALLBULLETS.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8825835303073217957, guid: 51051bc60472f464c949c4fe8cd4c6da, type: 3}
+    - target: {fileID: -2809337091806756815, guid: e9974cbef892cb342b696e59206df09f, type: 3}
+      propertyPath: 'ALLBULLETS.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8825835303073217957, guid: 8c5237a727656134690cfc909e2ef8ed, type: 3}
+    - target: {fileID: -2809337091806756815, guid: e9974cbef892cb342b696e59206df09f, type: 3}
+      propertyPath: EquippedBullets.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2809337091806756815, guid: e9974cbef892cb342b696e59206df09f, type: 3}
+      propertyPath: 'EquippedBullets.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8825835303073217957, guid: 334791a41bfd5924a98aa0a454f1f550, type: 3}
     - target: {fileID: 3976629278333559306, guid: e9974cbef892cb342b696e59206df09f, type: 3}
       propertyPath: flashcolor.a
       value: 1
@@ -1095,7 +1119,11 @@ MonoBehaviour:
         m_SelectedSource:
           rid: -2
         m_Provider2DCache:
-          rid: -2
+          rid: 7522589539784458240
+    - rid: 7522589539784458240
+      type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_Cache: []
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0

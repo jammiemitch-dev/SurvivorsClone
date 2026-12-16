@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 23cb36e962077f74ebdd13b787201e56, type: 3}
-  m_Name: TestBulletData
+  m_Name: RockBulletData
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  Speed: 5
-  SizeX: 1
-  SizeY: 1
+  Speed: 8
+  SizeX: 0.5
+  SizeY: 0.5
   Range: 0
-  Damage: 1
-  CoolDownTime: 1
-  Lifetime: 3
+  Damage: 0.2
+  CoolDownTime: 0.5
+  Lifetime: 1.5
   BulletAmount: 1
   IsTracking: 1
-  Sprite: {fileID: 1897128225651253453, guid: d02835810d23d514781e3e0ad83d6c16, type: 3}
+  Sprite: {fileID: -3019827167514868699, guid: 2f34831cd5a2f954e8798210b011b57d, type: 3}

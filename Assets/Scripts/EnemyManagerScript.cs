@@ -10,7 +10,7 @@ public class EnemyManagerScript : MonoBehaviour
     int EnemyMultipler = 8;
     List<GameObject> EnemyList = new List<GameObject>();
     public List<GameObject> EnemySpawnList = new List<GameObject>(); // instantiate random enemy from list. Add to list dependant on current wave
-    int EnemySpawnListMax;
+    int EnemySpawnListMax = 1;
 
     public float TimeSinceLastWave = 0;
     
@@ -54,14 +54,19 @@ public class EnemyManagerScript : MonoBehaviour
         {
             Vector2 vector = FindRandomPoint();
             // + 1 because Range Max isnt inclusive;
-            int EnemyChoice = Random.Range(0, EnemySpawnListMax + 1);
+            int EnemyChoice = Random.Range(0, EnemySpawnListMax);
 
             var e = Instantiate(EnemySpawnList[EnemyChoice], vector, Quaternion.identity,transform);
             EnemyList.Add(e);
         }
         CurrentWave++;
-    }
 
+        if(CurrentWave % 3 == 0 && EnemySpawnListMax < EnemySpawnList.Count)
+        {
+            EnemySpawnListMax++;
+        }
+    }
+    //THIS NEEDS MODIFIED TO FIND A POINT IN THE NAVMESH A CERTAIN DISTANCE FROM THE PLAYER
     private Vector2 FindRandomPoint()
     {
         float Xpos = Random.Range(-20, 20);
