@@ -488,8 +488,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManagerScript
   CurrentWave: 0
   EnemySpawnList:
-  - {fileID: 1286328370122942648, guid: 2033f286b150c6c49aa0fa291d8fa589, type: 3}
   - {fileID: 385711723359501644, guid: a92c2a2d5e855d6428a6478b011cde95, type: 3}
+  - {fileID: 1286328370122942648, guid: 2033f286b150c6c49aa0fa291d8fa589, type: 3}
+  - {fileID: 385711723359501644, guid: ed8e496a3771ade47b4c11c493a32fcf, type: 3}
   TimeSinceLastWave: 0
 --- !u!4 &168939845
 Transform:
