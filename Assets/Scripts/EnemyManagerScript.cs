@@ -1,5 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.AI;
+using Unity.VisualScripting;
+using NavMeshPlus.Components;
 public class EnemyManagerScript : MonoBehaviour
 {
     //this scripts throws an error on occasion when modifying EnemyList.
@@ -11,10 +14,7 @@ public class EnemyManagerScript : MonoBehaviour
     List<GameObject> EnemyList = new List<GameObject>();
     public List<GameObject> EnemySpawnList = new List<GameObject>(); // instantiate random enemy from list. Add to list dependant on current wave
     int EnemySpawnListMax = 1;
-
     public float TimeSinceLastWave = 0;
-    
-   
     void Start()
     {
     }
@@ -69,8 +69,9 @@ public class EnemyManagerScript : MonoBehaviour
     //THIS NEEDS MODIFIED TO FIND A POINT IN THE NAVMESH A CERTAIN DISTANCE FROM THE PLAYER
     private Vector2 FindRandomPoint()
     {
-        float Xpos = Random.Range(-20, 20);
-        float Ypos = Random.Range(-20, 20);
+        
+        float Xpos = Random.Range(-50, 50);
+        float Ypos = Random.Range(-50, 50);
 
 
         Vector2 SpawnPoint = new Vector2(Xpos, Ypos);

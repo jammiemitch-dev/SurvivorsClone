@@ -45,10 +45,10 @@ public class StatManager : MonoBehaviour
     void PlayerLevelUp()
     {
         entityBehaviour.Health = 3;
-        NeededExpereince = Experience * 2;
+        NeededExpereince = (short)(Experience * 1.5f);
         Experience = 0;
         Level++;
-        Points++;
+        Points = Points + 3;
 
         //rest of the level up stuff can go here----
         if(Level % 3 == 0) // if level is increment of 5 check if theres any new bullets to add and add one.
