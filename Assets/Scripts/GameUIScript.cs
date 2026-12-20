@@ -57,7 +57,7 @@ public class GameUIScript : MonoBehaviour
             HealthText.text = "Points: " + statManager.Points.ToString();
             WaveText.text = "";
             ExpText.text = "";
-            if(Vector3.Distance(bookRectTransform.localPosition,openedPos) < 3)
+            if(Vector3.Distance(bookRectTransform.localPosition,openedPos) < 10)
             {
                 Time.timeScale = 0.01f;
             }

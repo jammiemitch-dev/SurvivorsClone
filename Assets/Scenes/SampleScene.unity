@@ -234,6 +234,10 @@ PrefabInstance:
       propertyPath: 'EquippedBullets.Array.data[1]'
       value: 
       objectReference: {fileID: 8825835303073217957, guid: 334791a41bfd5924a98aa0a454f1f550, type: 3}
+    - target: {fileID: 3091776537421794146, guid: e9974cbef892cb342b696e59206df09f, type: 3}
+      propertyPath: Speed
+      value: 3.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3976629278333559306, guid: e9974cbef892cb342b696e59206df09f, type: 3}
       propertyPath: flashcolor.a
       value: 1

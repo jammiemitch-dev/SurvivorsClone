@@ -8,6 +8,7 @@ public class StatManager : MonoBehaviour
     public int Level;
     public int Points;
     public PlayerMovement playerMove;
+    public GameObject EventText;
     private EntityBehaviour entityBehaviour;
     public List<GameObject> EquippedBullets;
     public List<GameObject> ALLBULLETS; // all bullets obtainable in game
@@ -44,6 +45,8 @@ public class StatManager : MonoBehaviour
 
     void PlayerLevelUp()
     {
+        EventText.GetComponent<EventTextScript>().ShowEventText("player level up!!");
+
         entityBehaviour.Health = 3;
         NeededExpereince = (short)(Experience * 1.5f);
         Experience = 0;
@@ -62,6 +65,7 @@ public class StatManager : MonoBehaviour
             int choice = Random.Range(0, ALLBULLETS.Count);
 
             EquippedBullets.Add(ALLBULLETS[choice]);
+            EventText.GetComponent<EventTextScript>().ShowEventText("obtained " + ALLBULLETS[choice].name + " !");
             BulletData originaldat = ALLBULLETS[choice].GetComponent<BulletBehaviour>().OGDATA;
             RuntimeBulletData.Add(ALLBULLETS[choice], Instantiate(originaldat));
             EquippedBullets.Add(ALLBULLETS[choice]);
