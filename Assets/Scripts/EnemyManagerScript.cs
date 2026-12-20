@@ -10,7 +10,7 @@ public class EnemyManagerScript : MonoBehaviour
 
     public int CurrentWave = 1;
     int BaseEnemyCount = 5;
-    int EnemyMultipler = 7;
+    int EnemyMultipler = 4;
     List<GameObject> EnemyList = new List<GameObject>();
     public List<GameObject> EnemySpawnList = new List<GameObject>(); // instantiate random enemy from list. Add to list dependant on current wave
     int EnemySpawnListMax = 1;

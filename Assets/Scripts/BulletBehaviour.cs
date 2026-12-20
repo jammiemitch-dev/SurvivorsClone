@@ -9,10 +9,12 @@ public class BulletBehaviour : MonoBehaviour
     public GameObject player;
     private Vector3 MoveDir;
 
-
+    private AudioSource audio;
     private void Awake()
     {
         player = GameObject.Find("Player");
+        audio = GetComponent<AudioSource>();
+        audio.pitch = Random.Range(0.9f, 1.1f);
     }
 
     public void InitializeData(BulletData runtimeData)

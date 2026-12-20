@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5306666787508005402}
   - component: {fileID: 3663305162216682018}
   - component: {fileID: 9124708505302532117}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TestEnemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
