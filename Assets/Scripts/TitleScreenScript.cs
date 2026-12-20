@@ -27,6 +27,11 @@ public class TitleScreenScript : MonoBehaviour
             Application.Quit();
         }
 
+        if(button.name == "TitleButton")
+        {
+            SceneManager.LoadScene("TitleScreen");
+        }
+
     }
 
 }

@@ -42,6 +42,15 @@ public class GameUIScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(player == null)
+        {
+            IsBookOpen = false;
+        }
+
+
+
+
+
         EnemySlider.value = enemyManagerScript.TimeSinceLastWave;
         if(Input.GetKeyDown(KeyCode.I))
         {

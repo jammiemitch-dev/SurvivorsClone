@@ -15,8 +15,11 @@ public class EnemyManagerScript : MonoBehaviour
     public List<GameObject> EnemySpawnList = new List<GameObject>(); // instantiate random enemy from list. Add to list dependant on current wave
     int EnemySpawnListMax = 1;
     public float TimeSinceLastWave = 0;
+    GameObject player;
     void Start()
     {
+        player = GameObject.Find("Player");
+        NewWave();
     }
 
     // Update is called once per frame
@@ -30,12 +33,11 @@ public class EnemyManagerScript : MonoBehaviour
             }
         }
 
-        if(Input.GetKeyDown(KeyCode.P))
+        if(player != null)
         {
-            NewWave();
+            TimeSinceLastWave = TimeSinceLastWave + Time.deltaTime;
         }
-
-        TimeSinceLastWave = TimeSinceLastWave + Time.deltaTime;
+       
 
         if (TimeSinceLastWave > 20)
         {
