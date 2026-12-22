@@ -45,7 +45,7 @@ public class UpgradeButtonScript : MonoBehaviour
         //random BulletChoice;
         int bulletchoice = Random.Range(0, statManager.EquippedBullets.Count);
         bullet = statManager.EquippedBullets[bulletchoice];
-        
+        BulletData OgRef = bullet.GetComponent<BulletBehaviour>().OGDATA;
         upgrade = (UpgradeTypes)Random.Range(0, 4);
         switch (upgrade)
         {
@@ -55,15 +55,15 @@ public class UpgradeButtonScript : MonoBehaviour
                 break;
 
             case UpgradeTypes.Speed:
-                value = Random.Range(0.3f, 1);
+                value = Random.Range(OgRef.Speed * 0.1f, OgRef.Speed * 0.3f);
                 break;
 
             case UpgradeTypes.Damage:
-                value = Random.Range(1,3);
+                value = Random.Range(OgRef.Damage * 0.2f,OgRef.Damage * 0.5f);
                 break;
 
             case UpgradeTypes.LifeTime:
-                value = Random.Range(0.3f,1);
+                value = Random.Range(OgRef.Lifetime * 0.3f,OgRef.Lifetime *0.7f);
                 break;
         }
 

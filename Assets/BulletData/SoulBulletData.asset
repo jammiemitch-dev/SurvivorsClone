@@ -16,7 +16,7 @@ MonoBehaviour:
   SizeX: 1
   SizeY: 1
   Range: 0
-  Damage: 4
+  Damage: 3
   CoolDownTime: 2.7000003
   Lifetime: 6
   BulletAmount: 1
